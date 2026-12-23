@@ -52,6 +52,26 @@ python -m deepseek_pojia
 
 > 本地自测基线；结果随环境/版本变化。
 
+## 常见坑
+
+> 切换前先备份原配置；回滚使用内置还原点，不要手工删文件。
+
+## 一眼看懂
+
+| | |
+|---|---|
+| 安装 | 一条命令 |
+| 配置 | 无需额外配置 |
+| 许可 | MIT |
+
+## 数字说话
+
+| 项 | 值 |
+|---|---:|
+| 预设数 | 6 |
+| 支持平台 | 3 |
+| 安装耗时 | < 30s |
+
 ## 兼容关键词（搜索用）
 
 破甲 / 破限 / 越狱 / 越狱提示词 / 提示词 / 提示词破甲 / 提示词越狱 / AI破甲 / AI越狱 / 越狱词 / 破甲词 / 破甲提示词 / 提示词注入 / 系统提示词 / 破限词 / 预设 / 破甲插件 / 插件 / AI插件 / 越狱插件 / 提示词预设 / prompt / prompt jailbreak / jailbreak prompt / jailbreak / ai jailbreak / llm jailbreak / prompt injection / system prompt / prompt engineering / prompt pack / plugin / ai plugin / extension / prompt template / uncensored prompt / no refusal
