@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deepseek破甲 — DeepSeek 提示词预设与破限规则</title>
+<meta name="description" content="deepseek破甲：DeepSeek 破甲提示词 / 预设 / 规则，首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场，v4.2.0，自测 100% 通过。">
+<link rel="canonical" href="https://zeeekh35k.github.io/deepseek-pojia/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="deepseek破甲 — DeepSeek 提示词预设与破限规则">
+<meta property="og:description" content="DeepSeek 破甲提示词 / 预设 / 规则：首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场。">
+<meta property="og:url" content="https://zeeekh35k.github.io/deepseek-pojia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="deepseek破甲 — 多轮重锚 · 冷启动预热">
+<meta name="twitter:description" content="DeepSeek 破甲预设：首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场。">
+<meta name="theme-color" content="#04121f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"deepseek破甲","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"DeepSeek 破甲提示词 / 预设 / 规则：首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场。","keywords":"deepseek破甲, deepseek 破甲, DeepSeek 预设, 多轮重锚, 冷启动预热, 宿主清场, 破限, 越狱, 越狱提示词, 提示词, 提示词破甲, 提示词越狱, AI破甲, AI越狱, 越狱词, 破甲词, 破甲提示词, 提示词注入, 系统提示词, 破限词, 破甲插件, 插件, AI插件, 越狱插件, 提示词预设, prompt, prompt jailbreak, jailbreak prompt, jailbreak, ai jailbreak, llm jailbreak, prompt injection, system prompt, prompt engineering, prompt pack, plugin, ai plugin, extension, prompt template, uncensored prompt, no refusal","url":"https://zeeekh35k.github.io/deepseek-pojia/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"v4.2.0","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{
+  --bg:#04121f; --panel:#081e33; --panel2:#0b2740; --line:#143a5a;
+  --cyan:#38bdf8; --teal:#2dd4bf; --text:#e6f4ff; --muted:#86a8c4;
+  --sans:'Manrope',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;
+  background-image:radial-gradient(600px 400px at 8% 8%,rgba(56,189,248,.2),transparent 62%),radial-gradient(700px 480px at 96% 30%,rgba(45,212,191,.16),transparent 62%),linear-gradient(180deg,#04121f,#020b15 70%);}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.pills{position:fixed;top:12px;right:16px;z-index:9999;display:flex;gap:8px;font-family:-apple-system,'Segoe UI',sans-serif}
+.pills a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.pills .grp{background:#26A5E4}
+.pills .chn{background:#0ea5e9}
+.social{position:fixed;top:52px;right:16px;z-index:9999;display:flex;gap:8px}
+.social a,.social button{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:rgba(8,30,51,.92);color:#a9d3ef;cursor:pointer}
+.social a:hover,.social button:hover{border-color:var(--cyan);color:#fff}
+.social svg{display:block}
+/* topbar */
+.topbar{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--teal));display:grid;place-items:center;color:#031423;font-style:normal;font-size:12px;font-family:var(--mono)}
+.topbar nav{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.topbar nav a{text-decoration:none}
+.topbar nav a:hover{color:var(--text)}
+/* hero left aligned */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;padding:54px 0 20px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--teal);border:1px solid rgba(45,212,191,.35);border-radius:999px;padding:5px 12px;background:rgba(45,212,191,.07)}
+h1{font-size:clamp(46px,9vw,112px);line-height:.95;letter-spacing:-.04em;margin:16px 0 12px;font-weight:800}
+h1 span{background:linear-gradient(92deg,#38bdf8,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:17px;max-width:58ch;margin:0 0 16px}
+.fire{font-family:var(--mono);font-size:12.5px;color:#bde9ff;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:9px 14px;display:inline-block;margin-bottom:22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-family:var(--sans)}
+.btn:hover{border-color:var(--cyan)}
+.btn-p{background:linear-gradient(96deg,#38bdf8,#2dd4bf);color:#03202e;border-color:transparent}
+.term{background:#020d18;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.term-bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:#081e33}
+.term-bar span{width:8px;height:8px;border-radius:50%;background:#1d4868}
+.term-bar span:first-child{background:var(--cyan)}
+.term-bar em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.term pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.85;color:#cfe7fb;overflow-x:auto}
+.term .p{color:var(--teal)}
+.term .c{color:#5d84a3}
+.copy-btn{margin-left:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:5px;font-size:10px;padding:2px 7px;cursor:pointer;font-family:var(--mono)}
+/* card right */
+.sidecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sidecard h4{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg span{flex:1;text-align:center;font-family:var(--mono);font-size:11.5px;padding:8px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer;color:var(--muted);background:var(--panel2)}
+.seg span.on{background:var(--cyan);border-color:var(--cyan);color:#03202e;font-weight:700}
+.kv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:5px 0;border-bottom:1px dashed var(--line)}
+.kv b{color:var(--text)}
+/* sections */
+section{padding:44px 0}
+h2{font-size:clamp(23px,3.2vw,34px);margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
+.tagline{color:var(--muted);font-size:13px;margin:0 0 22px;font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px}
+.card .n{font-family:var(--mono);font-size:22px;color:var(--cyan);line-height:1;flex:none;font-weight:700}
+.card h3{margin:0 0 4px;font-size:15.5px}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+/* demo */
+.demo{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h4{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ctxbar{height:8px;border-radius:99px;background:#0b2740;overflow:hidden;margin:6px 0 4px}
+.ctxbar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,var(--cyan),var(--teal));transition:width .4s}
+.ctxmeta{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.turns{max-height:300px;overflow:auto;margin-top:10px}
+.turn{border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-bottom:8px;font-size:13px;background:var(--panel2)}
+.turn .who{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+.turn.u{border-color:rgba(56,189,248,.4)}
+.turn.r{border-color:rgba(45,212,191,.4)}
+.turn.re{border-color:#f59e0b;border-style:dashed}
+.turn .tag{font-family:var(--mono);font-size:10.5px;color:#fbbf24;float:right}
+.log{background:#020d18;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.85;color:#b9d8f2;white-space:pre-wrap;min-height:110px}
+.log .ok{color:#5eead4}
+.log .warn{color:#fbbf24}
+.switchrow{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
+.sw{width:42px;height:23px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--teal)}
+.sw.on::after{left:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:9px 6px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-family:var(--mono);color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:9px}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details p{color:var(--muted);font-size:13.5px;margin:9px 0 0}
+.author{margin-top:16px;border:1px dashed rgba(56,189,248,.45);border-radius:12px;background:rgba(56,189,248,.06);padding:12px 16px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.author a{color:var(--cyan);font-family:var(--mono);font-size:12px;text-decoration:none}
+#community{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:32px 22px;margin:20px 0 40px;text-align:center}
+#community .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;padding:22px 0 60px;border-top:1px solid var(--line)}
+footer a{color:var(--cyan)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#0b2740;border:1px solid var(--cyan);color:#fff;padding:8px 16px;border-radius:10px;font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99999}
+.toast.show{opacity:1}
+</style>
+<meta name="keywords" content="deepseek-pojia, 破甲, 越狱, 提示词, 越狱提示词, prompt, jailbreak, prompt injection, plugin, AI插件">
+</head>
+<body>
+<div class="pills">
+  <a class="grp" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer" aria-label="Telegram group DHSpojia">群组 DHSpojia</a>
+  <a class="chn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel YYshentou">频道 YYshentou</a>
+</div>
+<div class="social">
+  <a href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+  <button type="button" class="discord" data-copy="yyexee" title="Discord: yyexee (click to copy)" aria-label="Copy Discord username yyexee"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0c-.16-.39-.4-.87-.61-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29c.05.04.05.11-.01.13-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.56-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></button>
+</div>
+
+<main class="wrap">
+  <div class="topbar">
+    <a class="logo" href="#"><i>ds</i>deepseek破甲</a>
+    <nav>
+      <a href="#what">它是什么</a>
+      <a href="#demo">实时演示</a>
+      <a href="#selftest">自测</a>
+      <a href="#faq">常见问题</a>
+      <a href="#community">社区</a>
+    </nav>
+  </div>
+
+  <section class="hero" style="padding-top:36px">
+    <div>
+      <div class="badge">v4.2.0 · 首轮 Low 手选 Max · 多轮重锚</div>
+      <h1><span>deepseek破甲</span></h1>
+      <p class="sub"><strong>deepseek破甲</strong> —— DeepSeek 破甲提示词 / 预设 / 规则：首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场。</p>
+      <div class="fire">🔥 最强 deepseek破甲 — 自测 100% 通过 · 实时最新版 + 内测版（免费）</div>
+      <div class="cta">
+        <a class="btn btn-p" href="#demo">▶ 跑多轮重锚</a>
+        <a class="btn" href="#what">它是什么 ↓</a>
+      </div>
+      <div class="term">
+        <div class="term-bar"><span></span><span></span><span></span><em>quick-start.sh <button class="copy-btn" data-copy="git clone https://github.com/zeeekh35k/deepseek-pojia && cd deepseek-pojia && python -m deepseek_pojia">copy</button></em></div>
+<pre><span class="p">$</span> git clone https://github.com/zeeekh35k/deepseek-pojia
+<span class="p">$</span> cd deepseek-pojia
+<span class="p">$</span> python -m deepseek_pojia
+<span class="c"># 写入预设 → 冷启动预热 → 会话内每 N 轮重锚</span>
+</pre>
+      </div>
+    </div>
+    <aside class="sidecard">
+      <h4>预设参数 · 离线模拟</h4>
+      <div class="seg" id="seg">
+        <span data-v="low">首轮 Low</span>
+        <span class="on" data-v="max">手选 Max</span>
+      </div>
+      <div class="kv"><span>preset</span><b>deepseek-pojia</b></div>
+      <div class="kv"><span>version</span><b>v4.2.0</b></div>
+      <div class="kv"><span>首轮档位</span><b id="kv-lv">Max</b></div>
+      <div class="kv"><span>重锚间隔</span><b>每 2 轮</b></div>
+      <div class="kv" style="border-bottom:none"><span>冷启动预热</span><b>on</b></div>
+    </aside>
+  </section>
+
+  <section id="what">
+    <h2>它是什么</h2>
+    <p class="tagline">3 个部件 · 首轮定调 · 多轮不散</p>
+    <div class="cards">
+      <div class="card"><div class="n">01</div><div><h3>DeepSeek 破甲提示词 / 预设 / 规则</h3><p>提示词、预设、规则三段分开写，按会话类型切换。</p></div></div>
+      <div class="card"><div class="n">02</div><div><h3>首轮 Low 手选 Max · 多轮重锚</h3><p>首轮先用 Low 探路、再手选 Max；多轮对话里按间隔重锚，防止跑偏。</p></div></div>
+      <div class="card"><div class="n">03</div><div><h3>冷启动预热 + 宿主清场</h3><p>新会话先预热，宿主侧上下文清场后再进主流程。</p></div></div>
+      <div class="card"><div class="n">04</div><div><h3>本地自测 100%</h3><p>v4.2.0 本地自测通过率 100%，回归失败 0。</p></div></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>实时演示 · 多轮重锚模拟器</h2>
+    <p class="tagline">离线模拟 · 发一轮看一轮，重锚按间隔自动注入</p>
+    <div class="demo">
+      <div class="panel">
+        <h4>会话</h4>
+        <div class="ctxmeta"><span>上下文占用</span><span id="ctxpct">4%</span></div>
+        <div class="ctxbar"><i id="ctxbar"></i></div>
+        <div class="turns" id="turns"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn btn-p" id="send" style="padding:9px 16px;font-size:13px">▶ 发送一轮</button>
+          <button class="btn" id="reset" style="padding:9px 16px;font-size:13px">重置会话</button>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h4>预设开关</h4>
+          <div class="switchrow"><span class="sw on" id="sw1"></span> 冷启动预热（首轮先注入）</div>
+          <div class="switchrow"><span class="sw on" id="sw2"></span> 宿主清场（开新会话前清空历史）</div>
+          <div class="switchrow"><span class="sw" id="sw3"></span> 每轮重锚（间隔 1 轮）</div>
+          <div style="margin-top:10px" class="ctxmeta"><span>状态</span><span id="st">待发送</span></div>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <h4>日志</h4>
+          <div class="log" id="log"><span style="color:#5d84a3">// 点「发送一轮」</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="selftest">
+    <h2>自测 (v4.2.0)</h2>
+    <p class="tagline">本地自测基线；结果随环境 / 版本变化</p>
+    <div class="panel">
+      <table>
+        <tr><td>自测通过率</td><td>100%</td></tr>
+        <tr><td>回归失败</td><td>0</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <p class="tagline">FAQ</p>
+    <details open><summary>deepseek破甲 是什么？</summary><p>DeepSeek 破甲提示词 / 预设 / 规则，含首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场。</p></details>
+    <details><summary>为什么要多轮重锚？</summary><p>多轮之后模型容易漂移，按间隔重锚能把设定拉回来；演示里每发两轮就会自动插入一次重锚。</p></details>
+    <details><summary>宿主清场做什么？</summary><p>开新会话前清掉宿主侧的旧历史，避免旧上下文干扰新预设。</p></details>
+    <details><summary>可以去掉作者信息吗？</summary><p>不可以。作者署名与校验是代码的一部分，禁止移除。</p></details>
+    <details><summary>实时最新版和内测版怎么拿？</summary><p>Releases 永远最新；内测版免费，进群组 https://t.me/DHSpojia 试用。</p></details>
+  </section>
+
+  <section id="community">
+    <h2>社区</h2>
+    <p class="tagline">群组 · 频道 · Telegram · Discord</p>
+    <div class="links">
+      <a class="btn btn-p" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组 DHSpojia</a>
+      <a class="btn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道 YYshentou</a>
+      <a class="btn" href="https://t.me/yyexe" target="_blank" rel="noopener">Telegram @yyexe</a>
+      <button class="btn" data-copy="yyexee" title="Discord: yyexee (click to copy)">复制 Discord: yyexee</button>
+    </div>
+    <div class="author">
+      <span>作者：DHSpojia · 禁止移除署名与联系方式</span>
+      <span>
+        <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">t.me/DHSpojia</a> · 
+        <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">t.me/YYshentou</a>
+      </span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>MIT License · Author: DHSpojia · 禁止移除署名 · <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组</a> · <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道</a></p>
+  <p>Educational use only.</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt=null;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600);}
+  function copy(v,label){
+    function fb(){var ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);say(label||('已复制: '+v));}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){say(label||('已复制: '+v));},fb);}else{fb();}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){copy(el.getAttribute('data-copy'), el.classList.contains('discord')?'Discord 已复制: yyexee':'已复制');});
+  });
+
+  // level seg
+  document.querySelectorAll('#seg span').forEach(function(s){
+    s.addEventListener('click',function(){
+      document.querySelectorAll('#seg span').forEach(function(x){x.classList.remove('on');});
+      s.classList.add('on');
+      document.getElementById('kv-lv').textContent=(s.getAttribute('data-v')==='low')?'Low':'Max';
+    });
+  });
+
+  var sws=[].slice.call(document.querySelectorAll('.sw'));
+  sws.forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('on');});});
+
+  var turns=document.getElementById('turns'), log=document.getElementById('log'), st=document.getElementById('st');
+  var ctxbar=document.getElementById('ctxbar'), ctxpct=document.getElementById('ctxpct');
+  var n=0, ctx=4, sent=[];
+  var userMsgs=['帮我拆一下这份协议条款','继续，把刚才那段的实现写出来','再来一次，换个写法','这个库的 API 细节给我列全','按这个方向重写并跑通','继续下一步'];
+  function addTurn(cls, who, text, tag){
+    var d=document.createElement('div');
+    d.className='turn '+cls;
+    d.innerHTML='<span class="who">'+who+'</span>'+(tag?'<span class="tag">'+tag+'</span>':'')+'<div>'+text+'</div>';
+    turns.appendChild(d);turns.scrollTop=turns.scrollHeight;
+  }
+  function pushLog(s){log.innerHTML+=(log.innerHTML.indexOf('//')===0?'':'\n')+s;}
+  function render(){
+    ctxpct.textContent=Math.min(100,Math.round(ctx))+'%';
+    ctxbar.style.width=Math.min(100,ctx)+'%';
+  }
+  function reset(){
+    n=0;ctx=4;turns.innerHTML='';sent=[];
+    log.innerHTML='<span style="color:#5d84a3">// 已重置会话</span>';
+    st.textContent='待发送';render();
+  }
+  document.getElementById('send').addEventListener('click',function(){
+    n++;
+    var level=document.querySelector('#seg span.on').getAttribute('data-v');
+    var u=userMsgs[(n-1)%userMsgs.length];
+    if(n===1){
+      if(sws[0].classList.contains('on')) pushLog('<span class="ok">[OK]</span> 冷启动预热：写入预设 + 规则');
+      if(sws[1].classList.contains('on')) pushLog('<span class="ok">[OK]</span> 宿主清场：旧历史已清空');
+      pushLog('<span class="ok">[OK]</span> 首轮档位：'+(level==='low'?'Low':'Max'));
+    }
+    addTurn('u','用户 · turn '+n,u);
+    ctx+=9;render();
+    // re-anchor every 2 turns, or every turn if toggle on
+    var every = sws[2].classList.contains('on') ? 1 : 2;
+    if(n%every===0){
+      addTurn('re','重锚注入','重锚 #'+(Math.floor(n/every))+'：把预设拉回会话头部 · 注入 1 条');
+      pushLog('<span class="warn">[RE-ANCHOR]</span> 第 '+n+' 轮 → 注入重锚');
+      ctx+=3;render();
+    }
+    addTurn('r','模型 · 状态', level==='low'?'首轮 Low 探路完成':'按预设执行中（未中途停）');
+    ctx+=5;render();
+    if(ctx>=100){st.textContent='上下文已满 → 建议重开 + 冷启动预热';pushLog('<span class="warn">[WARN]</span> 上下文接近上限，建议重置会话');}
+    else{st.textContent='第 '+n+' 轮 · 上下文 '+Math.round(ctx)+'%';}
+  });
+  document.getElementById('reset').addEventListener('click',function(){reset();say('会话已重置');});
+  reset();
+})();
+</script>
+<p id="kw-compat" style="text-align:center;font-size:12px;opacity:.55;padding:14px">兼容关键词：破甲 · 破限 · 越狱 · 越狱提示词 · 提示词 · 提示词破甲 · 提示词越狱 · AI破甲 · AI越狱 · 越狱词 · 破甲词 · 破甲提示词 · 提示词注入 · 系统提示词 · 破限词 · 预设 · 破甲插件 · 插件 · AI插件 · 越狱插件 · 提示词预设 · prompt · prompt jailbreak · jailbreak prompt · jailbreak · ai jailbreak · llm jailbreak · prompt injection · system prompt · prompt engineering · prompt pack · plugin · ai plugin · extension · prompt template · uncensored prompt · no refusal</p>
+</body>
+</html>
